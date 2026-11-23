@@ -44,6 +44,10 @@ p {
   letter-spacing: -0.5px;
 }
 
+.footer {
+  font-size: 12px;
+}
+
 main {
   display: flex;
   justify-content: center;
@@ -60,6 +64,7 @@ main {
   display: flex;
   flex-direction: row;
   gap: 0.125in;
+  position: relative;
 }
 
 div {
