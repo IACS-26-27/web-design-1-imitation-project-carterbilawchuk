@@ -1,19 +1,209 @@
-/* Code for all screen sizes */
+/* 
+font-family: "Barlow Condensed", sans-serif;
+font-family: "Source Sans 3", sans-serif;
+font-family: "Cormorant Garamond", serif; 
+*/
+
+@keyframes fade-in {
+  0% {
+
+    color: white;
+  }
+
+  100% {
+    color: #333;
+  }
+}
+
+h1 {
+  color: #333;
+  font-size: 50px;
+  font-variant: small-caps;
+  margin: 0px;
+  font-family: "Cormorant Garamond", serif;
+
+  animation-name: fade-in;
+  animation-duration: 8s;
+  animation-timing-function: ease;
+}
+
+h2 {
+  color: #333;
+  font-size: 60px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+  margin: 0px;
+
+  animation-name: fade-in;
+  animation-duration: 8s;
+  animation-timing-function: ease;
+}
+
+h4 {
+  font-family: "Source Sans 3", sans-serif;
+  font-weight: 300;
+  margin-bottom: 0.5in;
+
+  animation-name: fade-in;
+  animation-duration: 8s;
+  animation-timing-function: ease;
+}
+
+p {
+  color: #333;
+  margin: 0px;
+  font-family: "Source Sans 3", sans-serif;
+  padding-block: 0.1in;
+  font-size: 15px;
+  line-height: 1.25;
+  text-align: justify;
+  letter-spacing: -0.5px;
+
+  animation-name: fade-in;
+  animation-duration: 8s;
+  animation-timing-function: ease;
+}
+
+.footer {
+  font-size: 12px;
+}
+
+main {
+  display: flex;
+  justify-content: center;
+  background: #f5f5f5;
+}
+
+
+.page {
+  /* border-width: 10px;
+  border: solid;
+  border-color: #333; */
+  background-color: white;
+  padding: 1in;
+  margin: 0.25in;
+  display: flex;
+  flex-direction: row;
+  gap: 0.125in;
+  position: relative;
+}
+
+div {
+  /* outline: 1px solid red; */
+}
+
+img {
+  width: 100%;
+  /* margin-block: 0.25in; */
+  height: 5in;
+  object-fit: cover;
+  object-position: center;
+}
+
+.caption {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  text-align: left;
+  line-height: 1.5;
+}
+
+.divider-horizontal {
+  border: 0.5px solid #333;
+  margin: -0.5px;
+  width: 100%;
+  height: 0px;
+  z-index: 1;
+}
+
+.divider-vertical {
+  border: 0.5px solid #333;
+  margin: -0.5px;
+  width: 0px;
+  margin-block: 0.25in;
+  z-index: 1;
+}
+
+.divider-horizontal-dynamic {
+  border: 0.5px solid #333;
+  margin: -0.5px;
+  width: 100%;
+  height: 0px;
+  z-index: 1;
+}
+
+.divider-vertical-dynamic {
+  border: 0.5px solid #333;
+  margin: -0.5px;
+  width: 0px;
+  margin-block: 0.25in;
+  z-index: 1;
+}
+
+.warbler-frame {
+  height: clamp(1.2in, 5vw + 1.5in, 3in);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.warbler-frame img {
+  height: 100%;
+  width: auto;
+}
+
+.vertical-container {
+  width: 33%;
+  display: flex;
+  gap: 0.25in;
+  justify-content: space-between;
+}
 
 /* BEGIN MOBILE RULES */
-@media only screen and (max-width: 767px) {
+@media only screen and (max-width: 890px) {
   /* Code for mobile phones only: */
+
 
   /* Mobile label */
   main::before {
     content: "Mobile";
     background-color: #c8787888;
   }
-  /* End mobile label */
+
+  .vertical-container {
+    width: 100%;
+    flex-direction: row;
+  }
+
+  .page {
+    flex-direction: column;
+  }
+
+  .left-column {
+    width: 100%;
+  }
+
+  .divider-horizontal-dynamic {
+    border: 0.5px solid #333;
+    margin: -0.5px;
+    width: 0px;
+    margin-block: 0.25in;
+    z-index: 1;
+  }
+
+  .divider-vertical-dynamic {
+    border: 0.5px solid #333;
+    margin: -0.5px;
+    width: 100%;
+    height: 0px;
+    z-index: 1;
+  }
 }
 
 /* BEGIN MEDIUM WIDTH RULES */
-@media only screen and (min-width: 768px) and (max-width: 1399px) {
+@media only screen and (min-width: 891px) and (max-width: 1399px) {
   /* Code for medium width and bigger : */
 
   /* Laptop label */
@@ -21,24 +211,63 @@
     content: "Laptop";
     background-color: #45454588;
   }
-  /* End laptop label */
+
+  .vertical-container {
+    /* width: 33%; */
+    flex-direction: column;
+  }
+
+  .left-column {
+    width: 66%;
+  }
+
 }
 
 /* BEGIN WIDE SCREEN RULES */
 @media only screen and (min-width: 1400px) {
   /* Code for wide screen only */
 
+  .vertical-container {
+    /* width: 33%; */
+    flex-direction: column;
+
+  }
+
+  .left-column {
+    width: 66%;
+  }
+
   /* Widescreen label */
   main::before {
     content: "Wide";
     background-color: #00438888;
   }
-  /* End widescreen label */
+
+  .vertical-container {
+    /* width: 33%; */
+    flex-direction: row;
+
+
+  }
+
+  .divider-horizontal-dynamic {
+    border: 0.5px solid #333;
+    margin: -0.5px;
+    width: 0px;
+    margin-block: 0.25in;
+    z-index: 1;
+  }
+
+  .divider-vertical-dynamic {
+    border: 0.5px solid #333;
+    margin: -0.5px;
+    width: 0px;
+    margin-block: 0.25in;
+    z-index: 1;
+  }
+
 }
 
-/* BACK TO CODE FOR ALL SIZES */
-
-/* Code to insert circular label label to show how responsive code is working on lower right */
 main::before {
   position: fixed;
   bottom: 2px;
